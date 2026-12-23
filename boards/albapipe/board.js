@@ -45,7 +45,7 @@ const PARTS = {
   R2: { kind: 'resistor', rect: [53.68, -32.47, 58.84, -30.77], text: '103', smdPins: true, pins: [[54.78, -31.62], [57.74, -31.62]], label: tr('R2 · 10 kΩ (reset ATtiny)', 'R2 · 10 kΩ (ATtiny reset)') },
   R3: GPS_R([64.35, -29.68, 69.51, -27.98], { side: 'T', smdPins: true, pins: [[65.45, -28.83], [68.41, -28.83]] }),
   Q1: GPS_Q([65.4, -36.4, 69.2, -32.4], { side: 'T', smdPins: true, pins: [[66.36, -33.42], [68.26, -33.42], [67.31, -35.42]] }),
-  GPS: { kind: 'gps', rect: [54.99, -76.8, 80.99, -40.8], pins: row(64.01, -41.78, 4), label: tr('U6 · GPS NEO-6M', 'U6 · NEO-6M GPS') },
+  GPS: { kind: 'gps', variant: 'neo6m', rect: [54.99, -76.8, 80.99, -40.8], pins: row(64.01, -41.78, 4), label: 'U6 · GPS GY-NEO6MV2' },
   BME: { kind: 'bme', rect: [51.1, -94.29, 65.45, -78.08], pins: col(53.21, -79.88, 6), label: tr('U20 · BME280', 'U20 · BME280') },
   MPPT: { kind: 'mppt', variant: 'cn3791', title: 'CN3791 MPPT', rect: [65.4, -102.0, 84.54, -77.94], lift: 2.5, pins: col(66.68, -91.98, 4), label: 'CN3791 MPPT' },
   BATT1: { kind: 'holder', rect: [57.4, -205.04, 78.0, -127.95], pins: [[67.69, -125.18], [67.69, -207.81]], label: tr('BATT1 · portapilas 18650', 'BATT1 · 18650 holder') },
