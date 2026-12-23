@@ -103,7 +103,7 @@ export const BOARDS = [
     spec: {
       size: '40 × 303 mm', shape: tr('Alargada (tubo PVC Ø50)', 'Elongated (Ø50 PVC tube)'), radios: 'E22P, E22 (868 MHz)',
       b24: false, power: tr('Hasta 3 × 18650 (1S3P) con BMS 1S', 'Up to 3 × 18650 (1S3P) with 1S BMS'), solar: tr('Integrado (CN3791 MPPT)', 'Built in (CN3791 MPPT)'),
-      gps: tr('NEO-6M opcional, con boost propio', 'Optional NEO-6M, with its own boost'), sensor: tr('BME280 e INA3221 opcionales', 'Optional BME280 and INA3221'), screen: false,
+      gps: tr('GY-NEO6MV2 opcional, con boost propio', 'Optional GY-NEO6MV2, with its own boost'), sensor: tr('BME280 e INA219 opcionales', 'Optional BME280 and INA219'), screen: false,
       pm: tr('Con pines o zócalo, arriba', 'On headers or socket, top side'), level: tr('Alta', 'High'), status: tr('V2 testada', 'V2 tested'),
       ideal: tr('Nodo fijo solar autónomo en tubo estanco', 'Autonomous solar fixed node in a sealed tube'),
     },
