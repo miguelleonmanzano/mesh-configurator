@@ -1,7 +1,7 @@
 // Placa: AlbaPipe (https://github.com/miguelleonmanzano/Albapipe-Meshtastic-Node)
 // Nodo solar Meshtastic alargado (tubo PVC Ø50): E22/E22P, Pro Micro nRF52840, MPPT CN3791, 2 boosts HW-085 y 1S3P 18650.
 // Coordenadas en mm del Gerber de EasyEDA. Cara de arriba: electrónica; cara de abajo: boosts, INA3221, baterías 2 y 3.
-import { tr, RADIOS, BUY, SAFETY, G, T, proMicroSteps, radioStep, GPS_Q, GPS_R } from '../common.js';
+import { tr, AE, RADIOS, BUY, SAFETY, G, T, proMicroSteps, radioStep, GPS_Q, GPS_R } from '../common.js';
 
 export const META = {
   id: 'albapipe',
