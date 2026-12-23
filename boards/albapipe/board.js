@@ -232,7 +232,7 @@ export function partsUsed(cfg) {
     'U5', 'U5_PINS', 'U5_SPACER', 'E22_BOOST', 'GPS_BOOST', 'MPPT', ...BAT_REF.slice(0, N), ...FUSE_REF.slice(0, N)];
   if (cfg.socket) p.push('U5_SOCKET');
   if (cfg.divider) p.push('RBP', 'RBM');
-  if (cfg.wd) p.push('U1', 'R2', 'C3');
+  if (cfg.wd) p.push('U1', 'R3', 'C3');
   if (cfg.tlv) p.push('TLV');
   if (cfg.ina) p.push('INA');
   if (cfg.bme) p.push('BME');
