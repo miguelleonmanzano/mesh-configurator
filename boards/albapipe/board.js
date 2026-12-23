@@ -26,8 +26,10 @@ const PARTS = {
   BTN_USER: { kind: 'button', rect: [78.01, 76.71, 82.01, 79.51], pins: [[76.76, 78.11], [83.26, 78.11]], label: 'BTN_USER' },
   SOLAR_SWITCH: { kind: 'switch', rect: [52.53, 59.44, 59.23, 72.14], rot: 90, pins: col(55.88, 70.59, 3, 4.8).map(([x, y]) => [x, +y.toFixed(2)]), label: tr('Interruptor solar', 'Solar switch') },
   BATT_SWITCH: { kind: 'switch', rect: [76.15, 59.44, 82.85, 72.14], rot: 90, pins: col(79.5, 70.59, 3, 4.8).map(([x, y]) => [x, +y.toFixed(2)]), label: tr('Interruptor de batería / nodo', 'Battery / node switch') },
-  C2: { kind: 'ecapRadial', rect: [62.57, 57.75, 73.57, 68.75], dia: 10, h: 16, pins: [[65.57, 63.25], [70.57, 63.25]], label: tr('C2_NO_ESR · 1000 µF (+ a la izquierda)', 'C2_NO_ESR · 1000 µF (+ on the left)') },
-  C1: { kind: 'ecapRadial', rect: [72.35, -35.6, 83.35, -24.6], dia: 10, h: 16, pins: [[75.35, -30.1], [80.35, -30.1]], label: tr('C1_NO_ESR · 1000 µF (+ a la izquierda)', 'C1_NO_ESR · 1000 µF (+ on the left)') },
+  C2_NO_ESR: { kind: 'ecapRadial', rect: [62.57, 57.75, 73.57, 68.75], dia: 10, h: 16, pins: [[65.57, 63.25], [70.57, 63.25]], label: tr('C2_NO_ESR · 1000 µF (+ a la izquierda)', 'C2_NO_ESR · 1000 µF (+ on the left)') },
+  C1_NO_ESR: { kind: 'ecapRadial', rect: [72.35, -35.6, 83.35, -24.6], dia: 10, h: 16, pins: [[75.35, -30.1], [80.35, -30.1]], label: tr('C1_NO_ESR · 1000 µF (+ a la izquierda)', 'C1_NO_ESR · 1000 µF (+ on the left)') },
+  C2: { kind: 'bead', polar: true, rect: [54.1, 19.45, 57.4, 24.25], pins: [[55.75, 24.39], [55.75, 19.31]], label: tr('C2 · 470 µF (+ hacia la antena)', 'C2 · 470 µF (+ towards the antenna)') },
+  C4: { kind: 'bead', rect: [50.65, 19.45, 53.95, 24.25], pins: [[52.3, 24.39], [52.3, 19.31]], label: 'C4 · 10 µF' },
   SMA: { kind: 'sma', rect: [64.62, 78.08, 71.02, 84.48], pins: [[67.82, 81.28], [65.28, 78.74], [70.36, 78.74], [65.28, 83.82], [70.36, 83.82]], label: tr('ANTENNA · SMA acodado KH-SMA-P-8496-T', 'ANTENNA · KH-SMA-P-8496-T right-angle SMA') },
   CON_SOLAR: { kind: 'terminal', rect: [53.13, -215.45, 63.28, -207.5], pins: [[55.63, -210.57], [60.71, -210.57]], label: tr('CON_SOLAR · panel solar (+ −)', 'CON_SOLAR · solar panel (+ −)') },
   CON_BATTERY: { kind: 'terminal', rect: [72.25, -215.45, 82.4, -207.5], pins: [[74.8, -210.57], [79.88, -210.57]], label: tr('CON_BATTERY · batería (+ −)', 'CON_BATTERY · battery (+ −)') },
@@ -56,6 +58,8 @@ const PARTS = {
   F3: { kind: 'resistor', rect: [80.06, -148.8, 83.26, -141.3], rot: 90, text: 'F', side: 'B', smdPins: true, pins: [[81.66, -142.43], [81.66, -147.63]], label: tr('F3 · fusible (BATT3)', 'F3 · fuse (BATT3)') },
   E22_BOOST: { kind: 'boost', variant: 'hw085', title: 'BOOST E22', rect: [62.42, 22.95, 73.55, 45.05], side: 'B', lift: 0, pins: [[64.33, 24.57], [71.82, 24.57], [68.41, 43.5], [71.82, 43.5]], label: tr('E22_BOOST · HW-085', 'E22_BOOST · HW-085') },
   GPS_BOOST: { kind: 'boost', variant: 'hw085', title: 'BOOST GPS', rect: [62.42, 45.4, 73.55, 67.55], side: 'B', lift: 0, pins: [[64.33, 47.05], [71.82, 47.05], [69.41, 65.98], [71.82, 65.98]], label: tr('GPS_BOOST · HW-085', 'GPS_BOOST · HW-085') },
+  C1: { kind: 'bead', rect: [74.12, 38.62, 77.42, 43.42], side: 'B', pins: [[75.77, 43.56], [75.77, 38.48]], label: 'C1 · 100 nF' },
+  C5: { kind: 'bead', rect: [74.26, 30.38, 77.56, 35.18], side: 'B', pins: [[75.91, 35.32], [75.91, 30.24]], label: 'C5 · 10 µF' },
   INA: { kind: 'ina219', rect: [55.24, -25.52, 80.74, -2.52], side: 'B', pins: row(61.98, -23.62, 6), label: tr('INA219 (monitor de corriente)', 'INA219 (current monitor)') },
   BATT2: { kind: 'holder', rect: [57.4, -113.72, 78.0, -36.63], side: 'B', rot: 180, pins: [[67.69, -33.87], [67.69, -116.5]], label: tr('BATT2 · portapilas 18650', 'BATT2 · 18650 holder') },
   BATT3: { kind: 'holder', rect: [57.4, -205.04, 78.0, -127.95], side: 'B', rot: 180, pins: [[67.69, -125.18], [67.69, -207.81]], label: tr('BATT3 · portapilas 18650', 'BATT3 · 18650 holder') },
@@ -103,7 +107,7 @@ export function form(cfg) {
       { key: 'ina', label: tr('Monitor de corriente INA219', 'INA219 current monitor') },
       { key: 'divider', label: tr('Divisor de batería (2 × 1 MΩ)', 'Battery divider (2 × 1 MΩ)') },
       { key: 'bms', label: tr('BMS 1S en cada batería', 'A 1S BMS on each cell') },
-      { key: 'gps', label: tr('GPS NEO-6M (con su MOSFET y 10 kΩ)', 'NEO-6M GPS (with its MOSFET and 10 kΩ)') },
+      { key: 'gps', label: tr('GPS GY-NEO6MV2 (con su boost, MOSFET y 10 kΩ)', 'GY-NEO6MV2 GPS (with its boost, MOSFET and 10 kΩ)') },
       { key: 'bme', label: tr('Sensor BME280', 'BME280 sensor') },
       { key: 'cells', label: tr('Mostrar las baterías en 3D', 'Show the cells in 3D') },
     ] },
@@ -129,7 +133,10 @@ export function buildBOM(cfg) {
   rows.push(
     { group: G.base, ref: 'RESET, BTN_USER', name: tr('Pulsadores TC-1101T-C-B-B', 'TC-1101T-C-B-B push buttons'), qty: 2, link: BUY.button, note: tr('Reset y botón de usuario.', 'Reset and user button.') },
     { group: G.base, ref: 'SOLAR_SWITCH, BATT_SWITCH', name: 'SS12D10-ZG5', qty: 2, link: BUY.switch, note: tr('Interruptor solar y de nodo.', 'Solar and node switches.') },
-    { group: G.base, ref: 'C1, C2', name: tr('Electrolítico 1000 µF', '1000 µF electrolytic'), qty: 2, link: null, note: tr('Polarizados. Huellas C1_NO_ESR y C2_NO_ESR.', 'Polarized. C1_NO_ESR and C2_NO_ESR footprints.') },
+    { group: G.base, ref: 'C1_NO_ESR, C2_NO_ESR', name: tr('Electrolítico 1000 µF', '1000 µF electrolytic'), qty: 2, link: null, note: T.polarized },
+    { group: G.base, ref: 'C2', name: tr('Condensador de tántalo 470 µF (paso 5,08 mm)', '470 µF tantalum capacitor (5.08 mm pitch)'), qty: 1, link: null, note: tr('Polarizado. Estabiliza los 5 V del E22 (valor del esquema V2.1).', 'Polarized. Stabilizes the E22 5 V rail (value from the V2.1 schematic).') },
+    { group: G.base, ref: 'C4, C5', name: tr('Condensador 10 µF (paso 5,08 mm)', '10 µF capacitor (5.08 mm pitch)'), qty: 2, link: null, note: tr('A la salida y a la entrada de E22_BOOST (valor del esquema V2.1).', 'At the output and input of E22_BOOST (value from the V2.1 schematic).') },
+    { group: G.base, ref: 'C1', name: tr('Condensador 100 nF (paso 5,08 mm)', '100 nF capacitor (5.08 mm pitch)'), qty: 1, link: null, note: tr('A la entrada de E22_BOOST (valor del esquema V2.1).', 'At the input of E22_BOOST (value from the V2.1 schematic).') },
     { group: G.base, ref: 'SMA', name: tr('Conector SMA KH-SMA-P-8496-T', 'KH-SMA-P-8496-T SMA connector'), qty: 1, link: null, note: tr('Para la antena externa.', 'For the external antenna.') },
     { group: G.base, ref: 'CON_SOLAR, CON_BATTERY', name: 'PA001-2P', qty: 2, link: null, note: tr('Conectores de panel solar y de batería.', 'Solar panel and battery connectors.') },
   );
@@ -143,7 +150,9 @@ export function buildBOM(cfg) {
     note: tr('Huella U5. Pines 4 y 5 sin conectar (V2).', 'U5 footprint. Pins 4 and 5 left unconnected (V2).') });
   if (cfg.ina) rows.push({ group: G.opt, ref: 'INA', name: tr('Módulo INA219 (1 canal)', 'INA219 module (1 channel)'), qty: 1, link: null, note: tr('Monitor de corriente I²C.', 'I²C current monitor.') });
   if (cfg.bme) rows.push({ group: G.opt, ref: 'BME', name: 'BME280', qty: 1, link: BUY.bme, note: T.bmeNote });
+  const boostNote = tr('Hay que forzar los pines (fallo de huella en V2).', 'The pins must be forced (V2 footprint fault).');
   if (cfg.gps) rows.push(
+    { group: G.gps, ref: 'GPS_BOOST', name: 'Boost HW-085 (MT3608)', qty: 1, link: null, note: boostNote },
     { group: G.gps, ref: 'GPS', name: tr('Módulo GPS GY-NEO6MV2 (u-blox NEO-6M) con antena cerámica', 'GY-NEO6MV2 GPS module (u-blox NEO-6M) with ceramic antenna'), qty: 1, link: null, note: tr('Alimentado a 5 V por su propio boost.', 'Powered at 5 V by its own boost.') },
     { group: G.gps, ref: 'Q1', name: 'SI2312 (SOT-23)', qty: 1, link: null, note: tr('Enciende el GPS por GPIO.', 'Switches the GPS on by GPIO.') },
     { group: G.gps, ref: 'R2', name: tr('Resistencia 1206 10 kΩ (103)', '1206 resistor 10 kΩ (103)'), qty: 1, link: BUY.res1206, note: tr('Mantiene el GPS apagado al arrancar.', 'Keeps the GPS off while booting.') },
@@ -151,7 +160,7 @@ export function buildBOM(cfg) {
   rows.push(
     { group: G.radio, ref: 'E22', name: `${r.name} (868 MHz)`, qty: 1, link: r.link, note: r.desc },
     { group: G.radio, ref: '—', name: T.ant, qty: 1, link: null, note: T.essential },
-    { group: G.reg, ref: 'E22_BOOST, GPS_BOOST', name: 'Boost HW-085 (MT3608)', qty: 2, link: null, note: tr('Uno para la radio y otro para el GPS. Hay que forzar los pines (fallo de huella en V2).', 'One for the radio and one for the GPS. The pins must be forced (V2 footprint fault).') },
+    { group: G.reg, ref: 'E22_BOOST', name: 'Boost HW-085 (MT3608)', qty: 1, link: null, note: tr('Alimenta la radio a 5 V. ', 'Powers the radio at 5 V. ') + boostNote },
     { group: G.solar, ref: 'MPPT', name: tr('Módulo cargador CN3791 MPPT de 19 × 44 mm (4 conectores JST)', 'CN3791 MPPT charger module, 19 × 44 mm (4 JST connectors)'), qty: 1, link: AE('1005008286456080'), note: tr('Ajusta la tensión de carga a 4,2 V.', 'Set the charge voltage to 4.2 V.') },
     { group: G.solar, ref: '—', name: tr('Panel solar', 'Solar panel'), qty: 1, link: null, note: tr('A CON_SOLAR.', 'To CON_SOLAR.') },
     { group: G.power, ref: BAT_REF.slice(0, n(cfg)).join(', '), name: 'BH-18650', qty: n(cfg), link: null, note: tr('Portapilas 18650. Pega soldadura con mucho calor.', '18650 holders. They need a hot iron.') },
@@ -194,6 +203,12 @@ export function buildSteps(cfg) {
       ? tr('Cierra con estaño los dos pads del selector E22P (los de arriba).', 'Bridge the two E22P selector pads (the upper ones) with solder.')
       : tr('Cierra con estaño los dos pads del selector E22 (los de abajo).', 'Bridge the two E22 selector pads (the lower ones) with solder.') });
   add({ title: tr('Botones', 'Buttons'), targets: ['RESET', 'BTN_USER'], text: tr('Suelda el pulsador RESET y el BTN_USER.', 'Solder the RESET and BTN_USER buttons.') });
+  add({ title: tr('Condensadores C2 y C4', 'Capacitors C2 and C4'), targets: ['C2', 'C4'],
+    text: tr('Suelda C2 (470 µF) y C4 (10 µF) junto al E22, por la cara de arriba.', 'Solder C2 (470 µF) and C4 (10 µF) next to the E22, on the top side.'),
+    warn: [tr('C2 es polarizado: el + va en el pad más cercano a la antena.', 'C2 is polarized: the + goes to the pad closest to the antenna.')] });
+  add({ title: tr('Condensadores C1 y C5 (cara de abajo)', 'Capacitors C1 and C5 (bottom side)'), side: 'B', targets: ['C1', 'C5'],
+    text: tr('Suelda C1 (100 nF) y C5 (10 µF) junto a la huella E22_BOOST, por la cara de abajo.', 'Solder C1 (100 nF) and C5 (10 µF) next to the E22_BOOST footprint, on the bottom side.'),
+    tips: [tr('Si usas tántalos, respeta su polaridad: comprueba con el polímetro qué pad va a IN+ del boost.', 'If you use tantalum capacitors, mind their polarity: check with a multimeter which pad goes to the boost IN+.')] });
   if (cfg.wd) add({ title: tr('Watchdog ATtiny13A', 'ATtiny13A watchdog'), targets: ['U1'],
     text: tr('Suelda el ATtiny13A (DIP-8, mejor en zócalo) con la muesca como indica la serigrafía. Los jumpers de SW_TIME eligen el periodo de reinicio (1 min, 6 h, 12 h o 24 h).',
       'Solder the ATtiny13A (DIP-8, better in a socket) with the notch as the silkscreen shows. The SW_TIME jumpers set the reset period (1 min, 6 h, 12 h or 24 h).'),
@@ -205,13 +220,15 @@ export function buildSteps(cfg) {
     tips: [T.pinTrick],
   }).map(s => ({ warn: [], tips: [], targets: [], ghost: [], removes: [], ...s, photo: undefined })));
 
-  add({ title: tr('Electrolíticos C1 y C2', 'Electrolytic capacitors C1 and C2'), targets: ['C1', 'C2'],
-    text: tr('Suelda los dos electrolíticos de 1000 µF en pie sobre sus círculos de la serigrafía.', 'Solder the two 1000 µF electrolytic capacitors upright on their silkscreen circles.'),
+  add({ title: tr('Electrolíticos de 1000 µF', '1000 µF electrolytic capacitors'), targets: ['C1_NO_ESR', 'C2_NO_ESR'],
+    text: tr('Suelda los dos electrolíticos de 1000 µF en pie sobre sus círculos de la serigrafía (C1_NO_ESR y C2_NO_ESR).', 'Solder the two 1000 µF electrolytic capacitors upright on their silkscreen circles (C1_NO_ESR and C2_NO_ESR).'),
     warn: [tr('Respeta la polaridad (+ marcado en la serigrafía).', 'Mind the polarity (+ marked on the silkscreen).')] });
-  add({ title: tr('Boosts HW-085 (cara de abajo)', 'HW-085 boosts (bottom side)'), side: 'B', targets: ['E22_BOOST', 'GPS_BOOST'],
-    text: tr('Suelda los dos HW-085 en sus huellas de la cara de abajo: GPS_BOOST (GPS) arriba, junto a la antena, y E22_BOOST (radio) debajo.', 'Solder the two HW-085 modules on their bottom-side footprints: GPS_BOOST (GPS) at the top, next to the antenna, and E22_BOOST (radio) below.'),
+  add({ title: cfg.gps ? tr('Boosts HW-085 (cara de abajo)', 'HW-085 boosts (bottom side)') : tr('Boost HW-085 (cara de abajo)', 'HW-085 boost (bottom side)'),
+    side: 'B', targets: cfg.gps ? ['E22_BOOST', 'GPS_BOOST'] : ['E22_BOOST'],
+    text: !cfg.gps ? tr('Suelda un HW-085 en la huella E22_BOOST de la cara de abajo. La huella GPS_BOOST se queda vacía: solo hace falta con GPS.', 'Solder one HW-085 on the E22_BOOST footprint on the bottom side. Leave the GPS_BOOST footprint empty: it is only needed with a GPS.')
+      : tr('Suelda los dos HW-085 en sus huellas de la cara de abajo: GPS_BOOST (GPS) arriba, junto a la antena, y E22_BOOST (radio) debajo.', 'Solder the two HW-085 modules on their bottom-side footprints: GPS_BOOST (GPS) at the top, next to the antenna, and E22_BOOST (radio) below.'),
     warn: [tr('Fallo de huella en V2: hay que forzar los pines del boost para que entren.', 'V2 footprint fault: you have to force the boost pins to make them fit.'),
-      tr('Mide 5 V a la salida de cada boost antes de conectar nada más.', 'Measure 5 V at each boost output before connecting anything else.')] });
+      tr('Mide 5 V a la salida del boost antes de conectar nada más.', 'Measure 5 V at the boost output before connecting anything else.')] });
   if (cfg.ina) add({ title: 'INA219', side: 'B', targets: ['INA'], text: tr('Suelda el módulo INA219 sobre su tira de 6 pines de la cara de abajo.', 'Solder the INA219 module on its 6-pin header on the bottom side.') });
   add({ title: tr('Cargador MPPT CN3791', 'CN3791 MPPT charger'), targets: ['MPPT'],
     text: tr('Suelda el módulo CN3791 en su tira de 4 pines (VIN, GND, GND, BAT), con los conectores SOLAR IN hacia la antena.', 'Solder the CN3791 module on its 4-pin header (VIN, GND, GND, BAT), with the SOLAR IN connectors towards the antenna.'),
@@ -234,15 +251,15 @@ export function buildSteps(cfg) {
 
 export function partsUsed(cfg) {
   const N = n(cfg);
-  const p = ['E22', cfg.radio === 'e22p' ? 'SELP' : 'SELE', 'RESET', 'BTN_USER', 'SOLAR_SWITCH', 'BATT_SWITCH', 'C1', 'C2',
-    'U5', 'U5_PINS', 'U5_SPACER', 'E22_BOOST', 'GPS_BOOST', 'MPPT', 'SMA', 'CON_SOLAR', 'CON_BATTERY', ...BAT_REF.slice(0, N), ...FUSE_REF.slice(0, N)];
+  const p = ['E22', cfg.radio === 'e22p' ? 'SELP' : 'SELE', 'RESET', 'BTN_USER', 'SOLAR_SWITCH', 'BATT_SWITCH', 'C1_NO_ESR', 'C2_NO_ESR', 'C1', 'C2', 'C4', 'C5',
+    'U5', 'U5_PINS', 'U5_SPACER', 'E22_BOOST', 'MPPT', 'SMA', 'CON_SOLAR', 'CON_BATTERY', ...BAT_REF.slice(0, N), ...FUSE_REF.slice(0, N)];
   if (cfg.socket) p.push('U5_SOCKET');
   if (cfg.divider) p.push('RBP', 'RBM');
   if (cfg.wd) p.push('U1', 'R3', 'C3');
   if (cfg.tlv) p.push('TLV');
   if (cfg.ina) p.push('INA');
   if (cfg.bme) p.push('BME');
-  if (cfg.gps) p.push('GPS', 'Q1', 'R2');
+  if (cfg.gps) p.push('GPS', 'GPS_BOOST', 'Q1', 'R2');
   if (cfg.bms) p.push(...BMS_REF.slice(0, N));
   return p;
 }

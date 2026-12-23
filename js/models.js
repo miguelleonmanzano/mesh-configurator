@@ -503,6 +503,25 @@ export const MODELS = {
     }
   },
 
+  // condensador de gota pasante (tántalo o cerámico); con p.polar, el primer pin es el + y lleva la banda
+  bead(g, w, d, p, k, ctx) {
+    const [a, b] = ctx.pins, e = new THREE.Group();
+    e.position.set((a.x + b.x) / 2, 0, (a.z + b.z) / 2);
+    e.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); // +z local: del primer pin al segundo
+    g.add(e);
+    const L = Math.hypot(b.x - a.x, b.z - a.z), cy = 3.9, body = k.M(0xd98a1e, { roughness: 0.45 });
+    for (const s of [-1, 1]) {
+      cyl(e, 0.25, 4.6, k.tin(), 0, 0.3, s * L / 2);
+      cyl(e, 0.3, 0.75, k.tin(), 0, -2.35, s * L / 2, 'y', 1.05, 14);
+      box(e, 0.5, 0.5, L / 2 - 1.2, k.tin(), 0, 2.3, s * (L / 4 + 0.6));
+    }
+    const m = add(e, new THREE.SphereGeometry(1, 28, 18), body, 0, cy, 0); m.scale.set(1.5, 2.3, 2.3);
+    if (p.polar) { // + a los dos lados del cuerpo, hacia el primer pin
+      for (const s of [-1, 1]) { box(e, 0.12, 0.3, 1.1, k.black(), s * 1.42, cy - 0.15, -0.9); box(e, 0.12, 1.1, 0.3, k.black(), s * 1.42, cy - 0.55, -0.9); }
+      const t = add(e, new THREE.SphereGeometry(1.012, 28, 18, 0, Math.PI * 2, 0, 0.45), k.M(0x5a2f0a), 0, cy, 0); t.scale.set(1.5, 2.3, 2.3); t.rotation.x = -0.9;
+    }
+  },
+
   // circuito integrado DIP en su zócalo: la muesca queda hacia −z (arriba en la placa)
   dip(g, w, d, p, k, ctx) {
     const xs = ctx.pins.map(q => q.x), zs = ctx.pins.map(q => q.z);
