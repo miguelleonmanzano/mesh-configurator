@@ -47,7 +47,7 @@ const PARTS = {
   Q1: GPS_Q([65.4, -36.4, 69.2, -32.4], { side: 'T', smdPins: true, pins: [[66.36, -33.42], [68.26, -33.42], [67.31, -35.42]] }),
   GPS: { kind: 'gps', variant: 'neo6m', rect: [54.99, -76.8, 80.99, -40.8], pins: row(64.01, -41.78, 4), label: 'U6 · GPS GY-NEO6MV2' },
   BME: { kind: 'bme', rect: [51.1, -94.29, 65.45, -78.08], pins: col(53.21, -79.88, 6), label: tr('U20 · BME280', 'U20 · BME280') },
-  MPPT: { kind: 'mppt', variant: 'cn3791', title: 'CN3791 MPPT', rect: [65.4, -102.0, 84.54, -77.94], lift: 2.5, pins: col(66.68, -91.98, 4), label: 'CN3791 MPPT' },
+  MPPT: { kind: 'mppt', variant: 'cn3791', title: 'CN3791 MPPT', rect: [65.4, -122.1, 84.54, -77.94], lift: 2.5, pins: col(66.68, -91.98, 4), label: 'CN3791 MPPT' },
   BATT1: { kind: 'holder', rect: [57.4, -205.04, 78.0, -127.95], pins: [[67.69, -125.18], [67.69, -207.81]], label: tr('BATT1 · portapilas 18650', 'BATT1 · 18650 holder') },
   BMS1: { kind: 'bms', rect: [52.3, -197.5, 57.5, -157.5], smdPins: true, pins: [[54.58, -161.86], [54.58, -173.26], [54.58, -181.86], [54.58, -193.26]], label: 'BMS1 · BMS 1S' },
   F1: { kind: 'resistor', rect: [52.25, -147.17, 55.45, -137.57], rot: 90, text: 'F', smdPins: true, pins: [[53.85, -139.77], [53.85, -144.97]], label: tr('F1 · fusible (BATT1)', 'F1 · fuse (BATT1)') },
