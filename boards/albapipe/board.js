@@ -54,11 +54,11 @@ const PARTS = {
   // ---- cara de abajo ----
   F2: { kind: 'resistor', rect: [80.7, -59.5, 83.9, -51.5], rot: 90, text: 'F', side: 'B', smdPins: true, pins: [[82.3, -52.9], [82.3, -58.1]], label: tr('F2 · fusible (BATT2)', 'F2 · fuse (BATT2)') },
   F3: { kind: 'resistor', rect: [80.06, -148.8, 83.26, -141.3], rot: 90, text: 'F', side: 'B', smdPins: true, pins: [[81.66, -142.43], [81.66, -147.63]], label: tr('F3 · fusible (BATT3)', 'F3 · fuse (BATT3)') },
-  E22_BOOST: { kind: 'boost', variant: 'hw085', title: 'BOOST E22', rect: [62.42, 45.4, 73.55, 67.55], side: 'B', lift: 0, pins: [[64.33, 47.05], [71.82, 47.05], [69.41, 65.98], [71.82, 65.98]], label: tr('E22_BOOST · HW-085', 'E22_BOOST · HW-085') },
-  GPS_BOOST: { kind: 'boost', variant: 'hw085', title: 'BOOST GPS', rect: [62.42, 22.95, 73.55, 45.05], side: 'B', lift: 0, pins: [[64.33, 24.57], [71.82, 24.57], [68.41, 43.5], [71.82, 43.5]], label: tr('GPS_BOOST · HW-085', 'GPS_BOOST · HW-085') },
-  INA: { kind: 'boost', variant: 'ina', title: 'INA3221', rect: [55.24, -25.52, 80.74, -2.52], side: 'B', lift: 2.5, pins: row(61.98, -23.62, 6), label: tr('INA3221 (monitor de corriente)', 'INA3221 (current monitor)') },
-  BATT2: { kind: 'holder', rect: [57.4, -113.72, 78.0, -36.63], side: 'B', pins: [[67.69, -33.87], [67.69, -116.5]], label: tr('BATT2 · portapilas 18650', 'BATT2 · 18650 holder') },
-  BATT3: { kind: 'holder', rect: [57.4, -205.04, 78.0, -127.95], side: 'B', pins: [[67.69, -125.18], [67.69, -207.81]], label: tr('BATT3 · portapilas 18650', 'BATT3 · 18650 holder') },
+  E22_BOOST: { kind: 'boost', variant: 'hw085', title: 'BOOST E22', rect: [62.42, 22.95, 73.55, 45.05], side: 'B', lift: 0, pins: [[64.33, 24.57], [71.82, 24.57], [68.41, 43.5], [71.82, 43.5]], label: tr('E22_BOOST · HW-085', 'E22_BOOST · HW-085') },
+  GPS_BOOST: { kind: 'boost', variant: 'hw085', title: 'BOOST GPS', rect: [62.42, 45.4, 73.55, 67.55], side: 'B', lift: 0, pins: [[64.33, 47.05], [71.82, 47.05], [69.41, 65.98], [71.82, 65.98]], label: tr('GPS_BOOST · HW-085', 'GPS_BOOST · HW-085') },
+  INA: { kind: 'ina219', rect: [55.24, -25.52, 80.74, -2.52], side: 'B', pins: row(61.98, -23.62, 6), label: tr('INA219 (monitor de corriente)', 'INA219 (current monitor)') },
+  BATT2: { kind: 'holder', rect: [57.4, -113.72, 78.0, -36.63], side: 'B', rot: 180, pins: [[67.69, -33.87], [67.69, -116.5]], label: tr('BATT2 · portapilas 18650', 'BATT2 · 18650 holder') },
+  BATT3: { kind: 'holder', rect: [57.4, -205.04, 78.0, -127.95], side: 'B', rot: 180, pins: [[67.69, -125.18], [67.69, -207.81]], label: tr('BATT3 · portapilas 18650', 'BATT3 · 18650 holder') },
   BMS2: { kind: 'bms', rect: [78.0, -104.5, 83.5, -64.5], side: 'B', smdPins: true, pins: [[80.8, -68.51], [80.8, -79.91], [80.8, -88.51], [80.8, -99.91]], label: 'BMS2 · BMS 1S' },
   BMS3: { kind: 'bms', rect: [78.6, -203, 84.1, -163], side: 'B', smdPins: true, pins: [[81.44, -167.06], [81.44, -178.46], [81.44, -187.06], [81.44, -198.46]], label: 'BMS3 · BMS 1S' },
 };
@@ -66,8 +66,8 @@ const PARTS = {
 export const VERSIONS = {
   v22: {
     name: 'V2.2',
-    note: tr('V2.2: testeada (abril 2026). Con el watchdog ATtiny, el TLV840, el INA3221 y dos boosts independientes. La V3 (en pruebas) corrige los dos fallos no críticos.',
-      'V2.2: tested (April 2026). With the ATtiny watchdog, the TLV840, the INA3221 and two independent boosts. V3 (in testing) fixes the two non-critical faults.'),
+    note: tr('V2.2: testeada (abril 2026). Con el watchdog ATtiny, el TLV840, el INA219 y dos boosts independientes. La V3 (en pruebas) corrige los dos fallos no críticos.',
+      'V2.2: tested (April 2026). With the ATtiny watchdog, the TLV840, the INA219 and two independent boosts. V3 (in testing) fixes the two non-critical faults.'),
     tex: 'boards/albapipe/assets/v22',
     parts: PARTS,
     radios: ['e22p', 'e22'],
@@ -100,7 +100,7 @@ export function form(cfg) {
       { key: 'socket', label: T.socketOpt },
       { key: 'wd', label: tr('Watchdog ATtiny13A (con su 10 kΩ y 100 nF)', 'ATtiny13A watchdog (with its 10 kΩ and 100 nF)') },
       { key: 'tlv', label: tr('Supervisor de tensión TLV840', 'TLV840 voltage supervisor') },
-      { key: 'ina', label: tr('Monitor de corriente INA3221', 'INA3221 current monitor') },
+      { key: 'ina', label: tr('Monitor de corriente INA219', 'INA219 current monitor') },
       { key: 'divider', label: tr('Divisor de batería (2 × 1 MΩ)', 'Battery divider (2 × 1 MΩ)') },
       { key: 'bms', label: tr('BMS 1S en cada batería', 'A 1S BMS on each cell') },
       { key: 'gps', label: tr('GPS NEO-6M (con su MOSFET y 10 kΩ)', 'NEO-6M GPS (with its MOSFET and 10 kΩ)') },
@@ -112,7 +112,8 @@ export function form(cfg) {
 
 export function partOverrides(cfg) {
   const r = RADIOS[cfg.radio];
-  return { E22: { text: r.mark('b') }, RBP: { text: '1004' }, RBM: { text: '1004' } };
+  // 868 MHz: E22P-868M30S o E22-900M30S (en common.js, la marca 'a' del E22)
+  return { E22: { text: r.mark(cfg.radio === 'e22' ? 'a' : 'b') }, RBP: { text: '1004' }, RBM: { text: '1004' } };
 }
 
 const n = cfg => BATS[cfg.bat].n;
@@ -120,7 +121,7 @@ const n = cfg => BATS[cfg.bat].n;
 export function buildBOM(cfg) {
   const r = RADIOS[cfg.radio];
   const rows = [
-    { group: G.base, ref: 'U5', name: 'nRF52840 Pro Micro', qty: 1, link: BUY.promicro, note: tr('Obligatorio. Se recomienda zócalo.', 'Required. A socket is recommended.') },
+    { group: G.base, ref: 'U5', name: 'nRF52840 Pro Micro', qty: 1, link: BUY.promicro, note: tr('Obligatorio. Va en la huella PROMICRO; se recomienda zócalo.', 'Required. Goes on the PROMICRO footprint; a socket is recommended.') },
     { group: G.base, ref: 'U5', name: tr('Tiras de pines macho 2,54 mm (13 + 13)', '2.54 mm male header strips (13 + 13)'), qty: 2, link: null, note: T.comesWithPM },
   ];
   if (cfg.socket) rows.push({ group: G.base, ref: 'U5', name: tr('Tiras de pines hembra 2,54 mm (zócalo)', '2.54 mm female header strips (socket)'), qty: 2, link: null,
@@ -128,30 +129,30 @@ export function buildBOM(cfg) {
   rows.push(
     { group: G.base, ref: 'RESET, BTN_USER', name: tr('Pulsadores TC-1101T-C-B-B', 'TC-1101T-C-B-B push buttons'), qty: 2, link: BUY.button, note: tr('Reset y botón de usuario.', 'Reset and user button.') },
     { group: G.base, ref: 'SOLAR_SWITCH, BATT_SWITCH', name: 'SS12D10-ZG5', qty: 2, link: BUY.switch, note: tr('Interruptor solar y de nodo.', 'Solar and node switches.') },
-    { group: G.base, ref: 'C1, C2', name: tr('Electrolítico 1000 µF', '1000 µF electrolytic'), qty: 2, link: null, note: T.polarized },
-    { group: G.base, ref: '—', name: tr('Conector SMA KH-SMA-P-8496-T', 'KH-SMA-P-8496-T SMA connector'), qty: 1, link: null, note: tr('Para la antena externa.', 'For the external antenna.') },
+    { group: G.base, ref: 'C1, C2', name: tr('Electrolítico 1000 µF', '1000 µF electrolytic'), qty: 2, link: null, note: tr('Polarizados. Huellas C1_NO_ESR y C2_NO_ESR.', 'Polarized. C1_NO_ESR and C2_NO_ESR footprints.') },
+    { group: G.base, ref: 'SMA', name: tr('Conector SMA KH-SMA-P-8496-T', 'KH-SMA-P-8496-T SMA connector'), qty: 1, link: null, note: tr('Para la antena externa.', 'For the external antenna.') },
     { group: G.base, ref: 'CON_SOLAR, CON_BATTERY', name: 'PA001-2P', qty: 2, link: null, note: tr('Conectores de panel solar y de batería.', 'Solar panel and battery connectors.') },
   );
   if (cfg.divider) rows.push({ group: G.base, ref: 'B+, B−', name: tr('Resistencia 1206 1 MΩ (1004)', '1206 resistor 1 MΩ (1004)'), qty: 2, link: BUY.res1206, note: T.dividerNote });
   if (cfg.wd) rows.push(
     { group: G.opt, ref: 'U1', name: 'ATtiny13A-PU (DIP-8)', qty: 1, link: null, note: tr('Watchdog externo. Hay que programarlo.', 'External watchdog. It must be programmed.') },
-    { group: G.opt, ref: 'R2', name: tr('Resistencia 1206 10 kΩ (103)', '1206 resistor 10 kΩ (103)'), qty: 1, link: BUY.res1206, note: tr('Reset del ATtiny.', 'ATtiny reset.') },
+    { group: G.opt, ref: 'R3', name: tr('Resistencia 1206 10 kΩ (103)', '1206 resistor 10 kΩ (103)'), qty: 1, link: BUY.res1206, note: tr('Reset del ATtiny.', 'ATtiny reset.') },
     { group: G.opt, ref: 'C3', name: tr('Condensador 1206 100 nF', '1206 100 nF capacitor'), qty: 1, link: null, note: tr('Reset del ATtiny.', 'ATtiny reset.') },
   );
-  if (cfg.tlv) rows.push({ group: G.opt, ref: 'U5 (TLV)', name: tr('Supervisor de tensión TLV840 (~3,0 V)', 'TLV840 voltage supervisor (~3.0 V)'), qty: 1, link: null,
-    note: tr('Pines 4 y 5 sin conectar (V2).', 'Pins 4 and 5 left unconnected (V2).') });
-  if (cfg.ina) rows.push({ group: G.opt, ref: 'INA', name: tr('Módulo INA3221 (3 canales)', 'INA3221 module (3 channels)'), qty: 1, link: null, note: tr('Monitor de corriente I²C.', 'I²C current monitor.') });
+  if (cfg.tlv) rows.push({ group: G.opt, ref: 'TLV', name: tr('Supervisor de tensión TLV840 (~3,0 V)', 'TLV840 voltage supervisor (~3.0 V)'), qty: 1, link: null,
+    note: tr('Huella U5. Pines 4 y 5 sin conectar (V2).', 'U5 footprint. Pins 4 and 5 left unconnected (V2).') });
+  if (cfg.ina) rows.push({ group: G.opt, ref: 'INA', name: tr('Módulo INA219 (1 canal)', 'INA219 module (1 channel)'), qty: 1, link: null, note: tr('Monitor de corriente I²C.', 'I²C current monitor.') });
   if (cfg.bme) rows.push({ group: G.opt, ref: 'BME', name: 'BME280', qty: 1, link: BUY.bme, note: T.bmeNote });
   if (cfg.gps) rows.push(
-    { group: G.gps, ref: 'GPS', name: tr('Módulo GPS NEO-6M (GY-NEO6MV2)', 'NEO-6M GPS module (GY-NEO6MV2)'), qty: 1, link: BUY.gps, note: tr('Alimentado a 5 V por su propio boost.', 'Powered at 5 V by its own boost.') },
+    { group: G.gps, ref: 'GPS', name: tr('Módulo GPS GY-NEO6MV2 (u-blox NEO-6M) con antena cerámica', 'GY-NEO6MV2 GPS module (u-blox NEO-6M) with ceramic antenna'), qty: 1, link: null, note: tr('Alimentado a 5 V por su propio boost.', 'Powered at 5 V by its own boost.') },
     { group: G.gps, ref: 'Q1', name: 'SI2312 (SOT-23)', qty: 1, link: null, note: tr('Enciende el GPS por GPIO.', 'Switches the GPS on by GPIO.') },
-    { group: G.gps, ref: 'R3', name: tr('Resistencia 1206 10 kΩ (103)', '1206 resistor 10 kΩ (103)'), qty: 1, link: BUY.res1206, note: tr('Mantiene el GPS apagado al arrancar.', 'Keeps the GPS off while booting.') },
+    { group: G.gps, ref: 'R2', name: tr('Resistencia 1206 10 kΩ (103)', '1206 resistor 10 kΩ (103)'), qty: 1, link: BUY.res1206, note: tr('Mantiene el GPS apagado al arrancar.', 'Keeps the GPS off while booting.') },
   );
   rows.push(
     { group: G.radio, ref: 'E22', name: `${r.name} (868 MHz)`, qty: 1, link: r.link, note: r.desc },
     { group: G.radio, ref: '—', name: T.ant, qty: 1, link: null, note: T.essential },
     { group: G.reg, ref: 'E22_BOOST, GPS_BOOST', name: 'Boost HW-085 (MT3608)', qty: 2, link: null, note: tr('Uno para la radio y otro para el GPS. Hay que forzar los pines (fallo de huella en V2).', 'One for the radio and one for the GPS. The pins must be forced (V2 footprint fault).') },
-    { group: G.solar, ref: 'MPPT', name: tr('Módulo cargador CN3791 MPPT', 'CN3791 MPPT charger module'), qty: 1, link: null, note: tr('Ajusta la tensión de carga a 4,2 V.', 'Set the charge voltage to 4.2 V.') },
+    { group: G.solar, ref: 'MPPT', name: tr('Módulo cargador CN3791 MPPT de 19 × 44 mm (4 conectores JST)', 'CN3791 MPPT charger module, 19 × 44 mm (4 JST connectors)'), qty: 1, link: AE('1005008286456080'), note: tr('Ajusta la tensión de carga a 4,2 V.', 'Set the charge voltage to 4.2 V.') },
     { group: G.solar, ref: '—', name: tr('Panel solar', 'Solar panel'), qty: 1, link: null, note: tr('A CON_SOLAR.', 'To CON_SOLAR.') },
     { group: G.power, ref: BAT_REF.slice(0, n(cfg)).join(', '), name: 'BH-18650', qty: n(cfg), link: null, note: tr('Portapilas 18650. Pega soldadura con mucho calor.', '18650 holders. They need a hot iron.') },
     { group: G.power, ref: '—', name: tr('Baterías Li-ion 18650', '18650 Li-ion cells'), qty: n(cfg), link: null, note: tr('En paralelo (1S). Sin protección de polaridad.', 'In parallel (1S). No reverse-polarity protection.') },
@@ -165,6 +166,11 @@ export function buildSteps(cfg) {
   const r = RADIOS[cfg.radio], N = n(cfg);
   const S = [];
   const add = s => S.push({ side: 'T', warn: [], tips: [], targets: [], ghost: [], removes: [], ...s, photo: undefined });
+  // las piezas de un mismo tipo repartidas entre las dos caras van en un paso por cara
+  const addPerSide = (refs, step) => ['T', 'B'].forEach(side => {
+    const targets = refs.filter(x => (PARTS[x].side || 'T') === side);
+    if (targets.length) add({ ...step, side, targets, title: `${step.title} · ${side === 'T' ? tr('cara de arriba', 'top side') : tr('cara de abajo', 'bottom side')}`, text: `${step.text} (${targets.join(', ')}).` });
+  });
 
   add({ title: T.before,
     text: tr('Orden recomendado: componentes SMD, componentes pequeños, módulos, conectores y, al final, los portapilas.',
@@ -173,7 +179,7 @@ export function buildSteps(cfg) {
       tr('NO alimentes la PCB sin antena instalada.', 'Do NOT power the PCB without an antenna installed.')],
     tips: [tr('Ajusta la temperatura del soldador a cada pieza: los portapilas necesitan mucha más que los SMD.', 'Set the iron temperature for each part: the battery holders need much more than SMD parts.')] });
 
-  const smd = [...(cfg.divider ? ['RBP', 'RBM'] : []), ...(cfg.wd ? ['R2', 'C3'] : []), ...(cfg.gps ? ['R3', 'Q1'] : [])];
+  const smd = [...(cfg.divider ? ['RBP', 'RBM'] : []), ...(cfg.wd ? ['R3', 'C3'] : []), ...(cfg.gps ? ['R2', 'Q1'] : [])];
   if (smd.length) add({ title: tr('Componentes SMD 1206', '1206 SMD parts'), targets: smd,
     text: tr('Suelda las resistencias y condensadores 1206 que hayas elegido (divisor de 1 MΩ, 10 kΩ y 100 nF del watchdog, 10 kΩ y SI2312 del GPS).',
       'Solder the 1206 resistors and capacitors you chose (1 MΩ divider, watchdog 10 kΩ and 100 nF, GPS 10 kΩ and SI2312).') });
@@ -203,14 +209,14 @@ export function buildSteps(cfg) {
     text: tr('Suelda los dos electrolíticos de 1000 µF en pie sobre sus círculos de la serigrafía.', 'Solder the two 1000 µF electrolytic capacitors upright on their silkscreen circles.'),
     warn: [tr('Respeta la polaridad (+ marcado en la serigrafía).', 'Mind the polarity (+ marked on the silkscreen).')] });
   add({ title: tr('Boosts HW-085 (cara de abajo)', 'HW-085 boosts (bottom side)'), side: 'B', targets: ['E22_BOOST', 'GPS_BOOST'],
-    text: tr('Suelda los dos HW-085 en sus huellas de la cara de abajo: E22_BOOST (radio) arriba y GPS_BOOST (GPS) debajo.', 'Solder the two HW-085 modules on their bottom-side footprints: E22_BOOST (radio) at the top and GPS_BOOST (GPS) below.'),
+    text: tr('Suelda los dos HW-085 en sus huellas de la cara de abajo: GPS_BOOST (GPS) arriba, junto a la antena, y E22_BOOST (radio) debajo.', 'Solder the two HW-085 modules on their bottom-side footprints: GPS_BOOST (GPS) at the top, next to the antenna, and E22_BOOST (radio) below.'),
     warn: [tr('Fallo de huella en V2: hay que forzar los pines del boost para que entren.', 'V2 footprint fault: you have to force the boost pins to make them fit.'),
       tr('Mide 5 V a la salida de cada boost antes de conectar nada más.', 'Measure 5 V at each boost output before connecting anything else.')] });
-  if (cfg.ina) add({ title: 'INA3221', side: 'B', targets: ['INA'], text: tr('Suelda el módulo INA3221 sobre su tira de 6 pines de la cara de abajo.', 'Solder the INA3221 module on its 6-pin header on the bottom side.') });
+  if (cfg.ina) add({ title: 'INA219', side: 'B', targets: ['INA'], text: tr('Suelda el módulo INA219 sobre su tira de 6 pines de la cara de abajo.', 'Solder the INA219 module on its 6-pin header on the bottom side.') });
   add({ title: tr('Cargador MPPT CN3791', 'CN3791 MPPT charger'), targets: ['MPPT'],
-    text: tr('Suelda el módulo CN3791 en su tira de 4 pines (IN+ IN− OUT+ OUT−).', 'Solder the CN3791 module on its 4-pin header (IN+ IN− OUT+ OUT−).'),
+    text: tr('Suelda el módulo CN3791 en su tira de 4 pines (VIN, GND, GND, BAT), con los conectores SOLAR IN hacia la antena.', 'Solder the CN3791 module on its 4-pin header (VIN, GND, GND, BAT), with the SOLAR IN connectors towards the antenna.'),
     warn: [tr('Ajusta la tensión de carga a 4,2 V ANTES de conectar baterías.', 'Set the charge voltage to 4.2 V BEFORE connecting cells.')] });
-  if (cfg.gps) add({ title: tr('GPS NEO-6M', 'NEO-6M GPS'), targets: ['GPS'], text: tr('Suelda el GPS en su tira de 4 pines con la antena cerámica hacia arriba.', 'Solder the GPS on its 4-pin header with the ceramic antenna facing up.') });
+  if (cfg.gps) add({ title: 'GPS GY-NEO6MV2', targets: ['GPS'], text: tr('Suelda el GY-NEO6MV2 en su tira de 4 pines (GND, TX, RX, VCC) con la antena cerámica hacia arriba.', 'Solder the GY-NEO6MV2 on its 4-pin header (GND, TX, RX, VCC) with the ceramic antenna facing up.') });
   if (cfg.bme) add({ title: T.bmeStep, targets: ['BME'], text: tr('Suelda el BME280 en su tira de pines junto al borde izquierdo.', 'Solder the BME280 on its header next to the left edge.') });
   add({ title: T.onOff, targets: ['SOLAR_SWITCH', 'BATT_SWITCH'], text: tr('Suelda los interruptores SS12D10: el de la izquierda es el solar y el de la derecha el de batería.', 'Solder the SS12D10 switches: the left one is the solar switch and the right one the battery switch.') });
   add({ title: tr('Conector SMA', 'SMA connector'), targets: ['SMA'],
@@ -229,14 +235,14 @@ export function buildSteps(cfg) {
 export function partsUsed(cfg) {
   const N = n(cfg);
   const p = ['E22', cfg.radio === 'e22p' ? 'SELP' : 'SELE', 'RESET', 'BTN_USER', 'SOLAR_SWITCH', 'BATT_SWITCH', 'C1', 'C2',
-    'U5', 'U5_PINS', 'U5_SPACER', 'E22_BOOST', 'GPS_BOOST', 'MPPT', ...BAT_REF.slice(0, N), ...FUSE_REF.slice(0, N)];
+    'U5', 'U5_PINS', 'U5_SPACER', 'E22_BOOST', 'GPS_BOOST', 'MPPT', 'SMA', 'CON_SOLAR', 'CON_BATTERY', ...BAT_REF.slice(0, N), ...FUSE_REF.slice(0, N)];
   if (cfg.socket) p.push('U5_SOCKET');
   if (cfg.divider) p.push('RBP', 'RBM');
   if (cfg.wd) p.push('U1', 'R3', 'C3');
   if (cfg.tlv) p.push('TLV');
   if (cfg.ina) p.push('INA');
   if (cfg.bme) p.push('BME');
-  if (cfg.gps) p.push('GPS', 'Q1', 'R3');
+  if (cfg.gps) p.push('GPS', 'Q1', 'R2');
   if (cfg.bms) p.push(...BMS_REF.slice(0, N));
   return p;
 }
