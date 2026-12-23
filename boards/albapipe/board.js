@@ -213,14 +213,14 @@ export function buildSteps(cfg) {
   if (cfg.gps) add({ title: tr('GPS NEO-6M', 'NEO-6M GPS'), targets: ['GPS'], text: tr('Suelda el GPS en su tira de 4 pines con la antena cerámica hacia arriba.', 'Solder the GPS on its 4-pin header with the ceramic antenna facing up.') });
   if (cfg.bme) add({ title: T.bmeStep, targets: ['BME'], text: tr('Suelda el BME280 en su tira de pines junto al borde izquierdo.', 'Solder the BME280 on its header next to the left edge.') });
   add({ title: T.onOff, targets: ['SOLAR_SWITCH', 'BATT_SWITCH'], text: tr('Suelda los interruptores SS12D10: el de la izquierda es el solar y el de la derecha el de batería.', 'Solder the SS12D10 switches: the left one is the solar switch and the right one the battery switch.') });
-  add({ title: tr('Antena SMA y conectores', 'SMA antenna and connectors'),
-    text: tr('Suelda el conector SMA arriba y los conectores PA001-2P CON_SOLAR (izquierda) y CON_BATTERY (derecha) en el borde de abajo.', 'Solder the SMA connector at the top and the PA001-2P connectors CON_SOLAR (left) and CON_BATTERY (right) on the bottom edge.') });
-  if (cfg.bms) add({ title: tr('BMS 1S', '1S BMS'), side: 'B', targets: BMS_REF.slice(0, N),
-    text: tr('Suelda un BMS 1S junto a cada batería (BMS1 por arriba, BMS2 y BMS3 por abajo).', 'Solder a 1S BMS next to each cell (BMS1 on top, BMS2 and BMS3 on the bottom).') });
-  add({ title: tr('Fusibles', 'Fuses'), side: 'B', targets: FUSE_REF.slice(0, N), text: tr('Suelda un fusible SMD por batería (F1 por arriba, F2 y F3 por abajo).', 'Solder one SMD fuse per cell (F1 on top, F2 and F3 on the bottom).') });
-  add({ title: tr('Portapilas', 'Battery holders'), side: 'B', targets: BAT_REF.slice(0, N),
-    text: tr('Suelda los portapilas BH-18650 (BATT1 por arriba, BATT2 y BATT3 por abajo).', 'Solder the BH-18650 holders (BATT1 on top, BATT2 and BATT3 on the bottom).'),
-    warn: [tr('Necesitan mucha más temperatura que el resto. Respeta la polaridad.', 'They need a much hotter iron than the rest. Mind the polarity.')] });
+  add({ title: tr('Conector SMA', 'SMA connector'), targets: ['SMA'],
+    text: tr('Suelda el conector SMA acodado en la huella ANTENNA, con la rosca hacia fuera por la punta de la placa.', 'Solder the right-angle SMA connector on the ANTENNA footprint, with the thread pointing out over the tip of the board.') });
+  add({ title: tr('Borneras de panel y batería', 'Panel and battery terminals'), targets: ['CON_SOLAR', 'CON_BATTERY'],
+    text: tr('Suelda las borneras PA001-2P en el borde de abajo: CON_SOLAR a la izquierda y CON_BATTERY a la derecha.', 'Solder the PA001-2P terminals on the bottom edge: CON_SOLAR on the left and CON_BATTERY on the right.') });
+  if (cfg.bms) addPerSide(BMS_REF.slice(0, N), { title: tr('BMS 1S', '1S BMS'), text: tr('Suelda un BMS 1S junto a cada batería', 'Solder a 1S BMS next to each cell') });
+  addPerSide(FUSE_REF.slice(0, N), { title: tr('Fusibles', 'Fuses'), text: tr('Suelda un fusible SMD por batería', 'Solder one SMD fuse per cell') });
+  addPerSide(BAT_REF.slice(0, N), { title: tr('Portapilas', 'Battery holders'), text: tr('Suelda los portapilas BH-18650 con el + hacia la antena, como marca la serigrafía', 'Solder the BH-18650 holders with the + towards the antenna, as the silkscreen shows'),
+    warn: [tr('Necesitan mucha más temperatura que el resto. Respeta la polaridad: la placa no tiene protección contra inversión.', 'They need a much hotter iron than the rest. Mind the polarity: the board has no reverse-polarity protection.')] });
   add({ title: T.finalCheck, text: tr('Comprueba que no hay cortos antes de colocar las baterías y el panel. Conecta la antena, enciende y programa el MCU con la web oficial de Meshtastic.',
     'Check for shorts before fitting the cells and the panel. Connect the antenna, power on and program the MCU with the official Meshtastic web flasher.'), warn: [SAFETY] });
   return S;
