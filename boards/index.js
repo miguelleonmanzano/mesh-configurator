@@ -22,9 +22,9 @@ export const BOARDS = [
       size: '53 × 89 mm', shape: tr('Rectangular', 'Rectangular'), radios: 'E22P, E22, E80, E28, HT-RA62 · v1.3: VG239, LR1121',
       b24: true, power: tr('MPPT solar integrado + 2 × 18650', 'Built-in solar MPPT + 2 × 18650'), solar: tr('Integrado (CN3795 y otros)', 'Built in (CN3795 and others)'),
       gps: false, sensor: tr('BME280 opcional', 'Optional BME280'), screen: false, pm: tr('Con pines (THT), arriba', 'On headers (THT), top side'),
-      level: tr('Media-alta', 'Medium-high'), status: tr('v1.2.1 por testear', 'v1.2.1 untested'), ideal: tr('Nodo fijo solar autónomo', 'Autonomous solar fixed node'),
+      level: tr('Media-alta', 'Medium-high'), status: tr('v1.2 testeada · v1.2.1 por testear', 'v1.2 tested · v1.2.1 untested'), ideal: tr('Nodo fijo solar autónomo', 'Autonomous solar fixed node'),
     },
-    fit: { use: { fijo: 3, portatil: 1, bolsillo: 0, heltec: 0, lata: 0 }, band: { sub: 3, b24: 3 }, extra: { bme: true, power: true }, level: 3 },
+    fit: { use: { fijo: 3, portatil: 1, bolsillo: 0, heltec: 0, lata: 0 }, band: { sub: 3, b24: 3 }, extra: { bme: true, power: true }, level: 3, tested: true },
     preset: a => ({ ...(a.band === 'b24' ? { radio: 'e28' } : {}), ...(a.extras.includes('bme') ? { bme: 1 } : {}) }),
   },
   {
