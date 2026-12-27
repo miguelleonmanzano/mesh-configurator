@@ -1154,7 +1154,10 @@ const RADIO_MODULES = [
   { test: /^E80/, w: 26, d: 16, h: 3.0, pcb: 0x1d6b3c, shield: [-12.5, -7.4, 7.4, 7.4], ipex: [[10.1, -5], [10.1, 5]], brand: 'EBYTE', silk: [['Sub-G', 10.1, -1.6], ['2.4G', 10.1, 1.6]],
     pads: ebytePads([11.3, 10, 8.8, -2.4, -3.7, -4.9, -6.2, -7.5, -8.8, -10, -11.3], 8) },
   { test: /^E28/, w: 20, d: 16, h: 2.8, pcb: 0xa5181c, shield: [-9.3, -7.3, 9.3, 7.3], cut: 'tr', ipex: [[7, -5.1]], brand: '',
-    pads: ebytePads([-7.3, -6.1, -4.8, -3.5, -2.2, -1, 0.3, 1.6], 8) },
+    // señales del manual de Ebyte: sin ellas las dos filas son simétricas y el módulo puede salir girado 180°
+    pads: [-7.3, -6.1, -4.8, -3.5, -2.2, -1, 0.3, 1.6].flatMap((x, i) => [
+      [x, -8, ['GND', , , 'DIO1', 'BUSY', 'NRST', 'GND', 'TXEN'][i]],
+      [x, 8, [, 'GND', 'MISO', 'MOSI', 'SCK', 'CS', 'GND', 'RXEN'][i]]]) },
   { test: /^HT-RA62/, w: 17, d: 16.4, h: 2.6, pcb: 0x141517, shield: [-7.9, -7.4, 7.9, 7.4], cut: 'bl', ipex: [[-5.7, 4.9]], brand: '', metal: true,
     pads: [...[-7, -5, -3, -1, 1, 3, 5, 7].map((x, i) => [x, 7.7, [, 'GND', '3V3', 'NRST'][i]]), ...[-7, -5, -3, -1, 1, 3, 5, 7].map((x, i) => [x, -7.8, i === 0 || i === 7 ? 'GND' : undefined])] },
   // Ai-Thinker Ra-01 (SX1278): 17 × 16 mm, sin IPEX; el pad ANT (muelle o pista) y cuatro SMD quedan en el hueco del blindaje
