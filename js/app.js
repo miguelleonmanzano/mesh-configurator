@@ -18,6 +18,7 @@ let cfg = D.normalize(params);
 // cabecera y pie según la placa
 document.title = `${D.META.name} · Mesh Configurator`;
 $('#board-name').textContent = D.META.name;
+$('#board-author').innerHTML = `${tr('Autor', 'Author')}: <a href="${BOARD.author.url}" target="_blank" rel="noopener">${BOARD.author.name}</a>`;
 $('#source').innerHTML = `PCB: <a href="${D.META.source.url}" target="_blank" rel="noopener">${D.META.source.label}</a>.`;
 const pick = $('#board-pick');
 for (const b of BOARDS) pick.add(new Option(b.name, b.id, false, b.id === BOARD.id));
@@ -221,7 +222,10 @@ const ease = t => 1 - Math.pow(1 - t, 3);
 
 function overview(side = 'T') {
   const s = side === 'B' ? -1 : 1;
-  flyTo(new THREE.Vector3(-70, 130 * s, 120), new THREE.Vector3(0, 0, 0));
+  const v = new THREE.Vector3(-70, 130 * s, 120);
+  // las placas largas necesitan alejarse más para caber enteras
+  const fit = Math.hypot(B.w, B.h) / 2 / Math.sin(camera.fov * Math.PI / 360);
+  flyTo(v.setLength(Math.max(v.length(), Math.min(fit, controls.maxDistance))), new THREE.Vector3(0, 0, 0));
 }
 function focusRefs(refs, side = 'T') {
   const V = D.VERSIONS[cfg.ver];
@@ -285,7 +289,7 @@ function applyScene(animateIn = true) {
   }
   if (!cur) { padsG.clear(); return; }
   const refs = [...cur.targets, ...cur.removes];
-  showPads(cur.removes.length ? [] : refs, cur.side);
+  showPads(refs.filter(r => !cur.removes.includes(r)), cur.side);
   if (refs.length) focusRefs(refs, cur.side); else overview(cur.side);
 }
 
@@ -385,7 +389,7 @@ function renderBOM() {
   let g = '';
   for (const r of bom) {
     if (r.group !== g) { g = r.group; html += `<tr class="grp"><td colspan="4">${g}</td></tr>`; }
-    html += `<tr data-ref="${r.ref}"><td>${r.ref}</td><td>${r.name}<span class="n">${r.note}</span></td><td class="q">${r.qty}</td>
+    html += `<tr data-ref="${r.parts?.join() || r.ref}"><td>${r.ref}</td><td>${r.name}<span class="n">${r.note}</span></td><td class="q">${r.qty}</td>
       <td>${r.link ? `<a href="${r.link}" target="_blank" rel="noopener" title="${tr('Comprar', 'Buy')}">🛒</a>` : ''}</td></tr>`;
   }
   $('#bom').innerHTML = html + '</table>';
@@ -488,8 +492,12 @@ async function update(verChanged) {
   syncURL();
 }
 
-// acceso para depuración desde la consola
-window.__mc = { get parts() { return parts; }, camera, controls, scene, board: D };
+// acceso para depuración desde la consola y para tools/simulate.js
+window.__mc = {
+  get parts() { return parts; }, get steps() { return steps; }, get cfg() { return cfg; }, get tab() { return tab; },
+  camera, controls, scene, board: D, setTab, goStep,
+  setCfg(c) { cfg = D.normalize(c); return update(true); },
+};
 
 resize();
 camera.position.set(-70, 130, 120);

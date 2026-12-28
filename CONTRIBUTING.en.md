@@ -4,8 +4,8 @@
 
 Do you have a Meshtastic PCB and want it in the configurator? There are two ways:
 
-- **No coding:** open an issue with the [Suggest a board](https://github.com/sqtactical/mesh-configurator/issues/new?template=new-board.yml) template. It asks for the repository with the Gerbers, the options and the assembly order.
-- **Yourself, with a pull request:** follow this guide. All you need is Node.js and a text editor.
+- **No coding:** open an issue with the [Suggest a board](https://github.com/sqtactical/mesh-configurator/issues/new?template=new-board.yml) template. It asks for the repository with the Gerbers, the exact modules, the incompatibilities and the assembly order.
+- **Yourself, with a pull request:** follow this guide. All you need is Node.js, Python and a text editor. If you use an AI agent, give it the [prompt in AGENTS.en.md](AGENTS.en.md#prompt-to-copy): it explains which files it needs and how to check the result.
 
 Requirements for either one:
 
@@ -72,11 +72,11 @@ Each part is `{ kind, rect: [x0, y0, x1, y1], label, … }`, in mm and in your G
   - Look up the reference in `<versionId>_pins.json` (EasyEDA) and use the minimum and maximum of its pins, plus half a pad.
   - Or take it from the Pick & Place file.
 - **`kind`:** the 3D model. They live in [`js/models.js`](js/models.js), among others:
-  - Electronics: `promicro`, `radio`, `resistor`, `cap`, `button`, `switch`, `sot`, `mlcc`.
-  - Modules: `boost`, `mppt`, `bme`, `gps`, `oled`.
+  - Electronics: `promicro`, `radio`, `resistor`, `diode`, `cap`, `button`, `switch`, `sot`, `mlcc`, `bead`, `ecapRadial`, `dip`, `sma`, `smaEdge`, `terminal`, `xiao`, `relay`, `tact6`, `wheel`, `buzzer`, `qfn`, `axial`, `slideSide`, `jstSide`.
+  - Modules: `boost`, `mppt`, `bme`, `gps`, `oled`, `ina219`.
   - Assembly: `sjumper` (solder jumper), `maleHeaders`, `femaleHeaders`, `spacer`.
   - Power: `lipo`, `holder`.
-  - If you need a new one, add it there.
+  - If you need a new one, follow [Creating a new 3D module](boards/README.en.md#creating-a-new-3d-module).
 - **`side: 'B'`:** the part goes on the bottom side.
 - **`rot`:** rotation in degrees (90, 180, −90).
 - **`pinsFrom`:** use the pins of another part or of another reference in the JSON.
@@ -111,12 +111,13 @@ If you don't speak Spanish, write the same English text in both (`tr('Solder R1 
 
 Copy the object from [`boards/_template/registro.en.js`](boards/_template/registro.en.js) to the end of the `BOARDS` list and fill it in:
 
+- **`author`:** who designed the PCB, with their link. Shown on the home page and in the board's header.
 - **`thumb`:** the home-page thumbnail (usually `<versionId>_top.png`).
 - **`spec`:** its data in the comparison table.
 - **`fit`:** how it scores in the "Help me choose" wizard (use, band, extras and difficulty).
 - **`preset`:** the options that are filled in when arriving from the wizard.
 
-## 5. Check it and open the pull request
+## 5. Check and simulate
 
 ```powershell
 node tools/check-boards.mjs <id>
@@ -132,7 +133,19 @@ The checker goes through every configuration that can be picked and reports (in 
 
 Errors (✗) must be fixed; review the warnings (!). It also runs automatically on every pull request.
 
-Before submitting, open your board locally and go through all the steps with the main options. Then open the pull request and fill in the template's checklist (it is bilingual), with screenshots of the 3D view.
+Then simulate the assembly: open `http://localhost:8000/?board=<id>&lang=en`, open the browser console (F12) and run:
+
+```js
+await (await import('./tools/simulate.js')).run()
+```
+
+It builds all those configurations and their steps in 3D, and reports any model that fails, any part that no step places and any module whose pads land in the wrong place (rotated or mirrored). It takes up to a minute.
+
+The simulator can't see whether something looks wrong, floats or doesn't resemble the real part: go through all the steps with the main options yourself, on both sides.
+
+## 6. Open the pull request
+
+The template (bilingual) appears when you open it. Delete what doesn't apply, paste the results of the checker and the simulator, and add screenshots of the 3D view. If there is something you couldn't check, leave it unticked and say so: you can still submit it.
 
 ## Other contributions
 
